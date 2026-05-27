@@ -1,0 +1,16 @@
+<div class="admin-container">
+  <div class="sidebar">
+    <ul>
+      <li>ADMIN PANEL</li>
+      <li><a class="nav-link" routerLink="/admin/adashboard">Admin Dashboard</a></li>
+      <li><a class="nav-link" routerLink="/admin/vappointment">View Appointment</a></li>
+      <li><a class="nav-link" routerLink="/admin/mmedicine">Manage Medicines</a></li>
+      <li><a class="nav-link" routerLink="/admin/prescribe">Your Prescribe</a></li>
+      <li> <a class="nav-link" (click)="logout()">Logout</a></li>
+    </ul>
+  </div>
+  <div class="main">
+    <nav>Welcome Admin</nav>
+    <router-outlet></router-outlet>
+  </div>
+</div>

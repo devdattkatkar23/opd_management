@@ -1,0 +1,26 @@
+<h1 class="text-center display-5">Appointments</h1>
+<table class="table table-bordered">
+   <thead>
+    <tr>
+        <th>Appointment Id</th>
+        <th>Appointment Date</th>
+        <th>Complaints</th>
+        <th>Patient Id</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr *ngFor="let a of apparr">
+        <td>{{a.appointmentid}}</td>
+        <td>{{a.appdate}}</td>
+        <td>{{a.complaints}}</td>
+        <td>{{a.patientid}}</td>
+        <td>{{a.status}}</td>
+        <td><a (click)="changeStatus(a,'Confirm')" class="btn btn-primary me-2">Confirm</a>
+            <a (click)="changeStatus(a,'Reject')" class="btn btn-danger me-2">Reject</a>
+            <a (click)="changeStatus(a,'Complete')" class="btn btn-success me-2">Complete</a>
+        </td>
+    </tr>
+   </tbody>
+</table>

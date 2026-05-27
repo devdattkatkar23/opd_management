@@ -1,0 +1,46 @@
+<div class="container">
+  <h1 class="text-center text-success m-4">Patient Registration</h1>
+
+  <div class="row border p-5 ">
+
+    <div class="col-sm-7">
+      <form class="w-100" (ngSubmit)="submitdata()">
+
+        <div class="mb-3 row">
+          <label for="username" class="form-label">User Name</label>
+          <input type="text" class="form-control" id="username" name="username" placeholder="Enter username" [(ngModel)]="p.name">
+        </div>
+
+        <div class="mb-3 row">
+          <label for="gender" class="form-label">Gender</label>
+          <select  class="form-control" id="gender" name="gender"  [(ngModel)]="p.gender">
+            <option value="">--Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+
+        <div class="mb-3 row">
+          <label for="age" class="form-label">Age</label>
+          <input type="number" class="form-control" id="age" name="age" placeholder="Enter Age"  [(ngModel)]="p.age">
+        </div>
+
+        <div class="mb-3 row">
+          <label for="contactno" class="form-label">Contact Number</label>
+          <input type="number" class="form-control" id="contactno" name="contactno" placeholder="Enter Contact no" [(ngModel)]="p.contactno">
+        </div>
+
+        <div class="mb-3 row">
+          <label for="address" class="form-label">Address</label>
+          <input type="text" class="form-control" id="address" name="address" placeholder="Enter address" [(ngModel)]="p.address">
+        </div>
+
+        <div class="mb-3 row">
+          <input type="submit" class="btn btn-success px-5" value="Submit">
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

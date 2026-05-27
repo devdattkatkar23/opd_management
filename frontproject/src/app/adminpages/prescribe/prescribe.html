@@ -1,0 +1,28 @@
+<div class="container">
+    <h1 class="text-center display-5">Appointments</h1>
+    <div *ngFor="let a of apparr ; index as i" class="row">
+        <div class="card">
+            <div class="card-header">
+                Appointmentid: {{a.appointmentid}}
+            </div>
+
+            <div class="card-body">
+                <h5 class="card-title">Patient Details</h5>
+
+                Name: {{parr[i].name}}<br>
+                Gender: {{parr[i].gender}}<br>
+                Age: {{parr[i].age}}<br>
+                
+                 <h5 class="card-title">Complaints</h5>
+
+                <p class="card-text">
+                 Complaints: {{a.complaints}}<br>
+                 Appointment Date: {{a.appdate}}
+                </p>
+                
+                
+                <a  class="btn btn-primary" (click)="write(a.appointmentid,parr[i].name,parr[i].gender,parr[i].age)">Write Prescription</a>
+            </div>
+        </div>
+    </div>
+</div>

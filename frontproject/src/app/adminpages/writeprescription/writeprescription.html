@@ -1,0 +1,112 @@
+<div class="container">
+  <h1 class="text-center display-5">Write Prescription Here</h1>
+
+  <div class="card">
+    <div class="card-header">
+      Appointmentid: {{aid}}
+    </div>
+
+    <div class="card-body">
+      <h5 class="card-title">Patient Details</h5>
+
+      Name: {{name}}<br>
+      Gender: {{gender}}<br>
+      Age: {{age}}<br>
+
+      <h5 class="card-title">Complaints</h5>
+
+      <p class="card-text">
+        Complaints: {{app.complaints}}<br>
+        Appointment Date: {{app.appdate}}
+      </p>
+
+      <form (ngSubmit)="submitdata()">
+        <div class="mb-3">
+          <label for="ins" class="form-label">Instructions</label>
+          <textarea
+            class="form-control"
+            name="instructions"
+            id="ins"
+            [(ngModel)]="pre.instructions">
+          </textarea>
+        </div>
+
+        <button type="button" class="btn btn-success mb-2" (click)="add_dose()" >
+          Add Dose +
+        </button>
+
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Medicine Name</th>
+              <th>Medicine Type</th>
+              <th>Morning Dose</th>
+              <th>Afternoon Dose</th>
+              <th>Evening Dose</th>
+              <th>Quantity</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let d of pre.doses; index as i">
+              <td>
+                <select type="text"
+                       name="medicinename{{i}}"
+                       class="form-control"
+                       [(ngModel)]="d.medicinename" >
+                   <option>--Select Medicine--</option>
+                   <option *ngFor="let m of marr">
+                    {{m.medicinename}}
+                   </option>
+                    </select>       
+              </td>
+
+              <td>
+                <select type="text"
+                       name="type{{i}}"
+                       class="form-control"
+                       [(ngModel)]="d.type" placeholder="Type">
+                       <option>select Type</option>
+                       <option>Tablet</option>
+                       <option>Syrub</option>
+                       <option>Gel</option>
+                       </select>
+              </td>
+
+              <td>
+                <input type="number"
+                       name="morningdose{{i}}"
+                       class="form-control"
+                       [(ngModel)]="d.morningdose" placeholder="Dose"/>
+              </td>
+
+              <td>
+                <input type="number"
+                       name="afternoondose{{i}}"
+                       class="form-control"
+                       [(ngModel)]="d.afternoondose" placeholder="Dose"/>
+              </td>
+
+              <td>
+                <input type="number"
+                       name="eveningdose{{i}}"
+                       class="form-control"
+                       [(ngModel)]="d.eveningdose" placeholder="Dose"/>
+              </td>
+
+              <td>
+                <input type="number"
+                       name="quantity{{i}}"
+                       class="form-control"
+                       [(ngModel)]="d.quantity" placeholder="Enter Quantity" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+
+    </div>
+  </div>
+</div>

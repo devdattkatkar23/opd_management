@@ -1,0 +1,39 @@
+<div class="container">
+    <h1 class="text-center display-5">Your Presciption</h1>
+    <div *ngFor="let a of parr;index as i" class="row mb-3 justify-content-center">
+        <div id="card{{i}}" class="card" style="width: 38rem;">
+  <div class="card-body">
+    <h5 class="card-title">Appointment No: {{a.appointmentid}}</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary">Presciption Id: {{a.presciptionid}}</h6>
+    <p class="card-text">Date: {{a.presciptiondate}}</p>
+    <p class="card-text">Instructions: {{a.instructions}}</p>
+
+    <table class="table-bordered">
+        <thead>
+            <tr>
+                <th>Medicine Name</th>
+                <th>Morning Dose</th>
+                <th>Afternoon Dose</th>
+                <th>Evening Dose</th>
+                <th>Quantity</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let dose of a.doses">
+                <td>{{dose.medicinename}}</td>
+                <td>{{dose.morningdose}}</td>
+                <td>{{dose.afternoondose}}</td>
+                <td>{{dose.eveningdose}}</td>
+                <td>{{dose.quantity}}</td>
+                <td>{{dose.type}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="text-center">
+<button type="button" class="btn btn-primary" (click)="print_pre(i)">Print <i class="fa fa-print"></i></button>
+</div>
+    </div>
+</div>
+

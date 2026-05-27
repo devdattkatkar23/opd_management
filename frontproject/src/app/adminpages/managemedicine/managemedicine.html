@@ -1,0 +1,106 @@
+<div class="container mt-4">
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Add Medicine Here</h4>
+        </div>
+
+        <div class="card-body">
+            <form #medicineForm="ngForm" (ngSubmit)="submitdata()">
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Medicine Name</label>
+                        <input type="text" class="form-control" name="medicinename" [(ngModel)]="med.medicinename"
+                            required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Medicine Type</label>
+
+                        <select class="form-select" name="medicinetype" [(ngModel)]="med.medicinetype" required>
+
+                            <option value="">-- Select Type --</option>
+                            <option value="Tablet">Tablet</option>
+                            <option value="Syrup">Syrup</option>
+                            <option value="Cream">Cream</option>
+                            <option value="Gel">Gel</option>
+
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Composition</label>
+                    <input type="text" class="form-control" name="composition" [(ngModel)]="med.composition" required>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Manufacturing Date</label>
+                        <input type="date" class="form-control" name="mfgdate" [(ngModel)]="med.mfgdate" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Expiry Date</label>
+                        <input type="date" class="form-control" name="expdate" [(ngModel)]="med.expdate" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Stock</label>
+                    <input type="number" class="form-control" name="stock" [(ngModel)]="med.stock" required>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Add Medicine
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- Table -->
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Medicine List</h5>
+        </div>
+
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-hover text-center">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Medicine ID</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Composition</th>
+                        <th>Mfg Date</th>
+                        <th>Expiry Date</th>
+                        <th>Stock</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let m of marr">
+                        <td>{{m.medicineid}}</td>
+                        <td>{{m.medicinename}}</td>
+                        <td>{{m.medicinetype}}</td>
+                        <td>{{m.composition}}</td>
+                        <td>{{m.mfgdate}}</td>
+                        <td>{{m.expdate}}</td>
+                        <td>{{m.stock}}</td>
+                        <td>
+                            <a class="btn btn-primary me-2" (click)="updatemed(m.medicineid)"><i class="fa fa-pencil" aria-hidden="true"></i></a>
+                            <a class="btn btn-danger me-2"  (click)="deletemed(m.medicineid)"><i class="fa fa-trash" aria-hidden="true"></i></a>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>

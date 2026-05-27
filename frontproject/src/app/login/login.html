@@ -1,0 +1,41 @@
+<div class="container">
+  <h1 class="text-center text-success m-4">Login</h1>
+
+  <div class="row border p-5 ">
+
+    <div class="col-sm-5">
+      <img src="/assets/opd1.jpg" class="img-fluid">
+    </div>
+
+    <div class="col-sm-7">
+      <form class="w-100" (ngSubmit)="submitdata()">
+
+        <div class="mb-3 row">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" class="form-control" id="username" name="username" #username="ngModel" [(ngModel)]="u.username" placeholder="Enter username" required>
+          <div *ngIf="!username.valid" style="color: red;">
+            <div *ngIf="username.errors?.['required']">
+              User name can not be null
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3 row">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" name="password" #password="ngModel" [(ngModel)]="u.password" placeholder="Enter password" required>
+          <div *ngIf="!username.valid" style="color: red;">
+            <div *ngIf="username.errors?.['required']">
+              Password name can not be null
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3 row">
+          <input type="submit" class="btn btn-success px-5" value="Submit">
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

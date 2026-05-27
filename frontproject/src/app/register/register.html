@@ -1,0 +1,60 @@
+<div class="container">
+  <h1 class="text-center text-success m-4">Patient Registration</h1>
+
+  <div class="row border p-5 ">
+
+    <div class="col-sm-5">
+      <img src="/assets/opd1.jpg" class="img-fluid">
+    </div>
+
+    <div class="col-sm-7">
+      <form #regform="ngForm" (ngSubmit)="submitdata(regform)" class="w-100">
+
+        <div class="mb-3 row">
+          <label for="username" class="form-label">User Name</label>
+          <input type="text" class="form-control" id="username" name="username" placeholder="Enter username" #username="ngModel" [(ngModel)]="user.username" required pattern="^[a-zA-Z]{3,}$">
+          <div *ngIf="!username.valid" style="color: red;">
+            <div *ngIf="username.errors?.['required']">
+              User name can not be null
+            </div>
+            <div *ngIf="username.errors?.['pattern']">
+              User name can only alphabets
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3 row">
+          <label for="email" class="form-label">EmailId</label>
+          <input type="email" class="form-control" id="email"name="emailid" placeholder="Enter EmailId" #emailid="ngModel" [(ngModel)]="user.emailid" required>
+          <div *ngIf="!emailid.valid" style="color: red;">
+            <div *ngIf="emailid.errors?.['required']">
+              Emailid can not be null
+            </div>
+            <div *ngIf="emailid.errors?.['email']">
+              Enter Valid Email
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3 row">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" #password="ngModel" [(ngModel)]="user.password" required pattern="^[a-zA-z0-9!@#$$]{8,15}$">
+           <div *ngIf="!password.valid" style="color: red;">
+            <div *ngIf="password.errors?.['required']">
+              Password can not be null
+            </div>
+            <div *ngIf="password.errors?.['pattern']">
+              required Strong password
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3 row">
+          <input type="submit" [disabled]="!regform.valid" class="btn btn-success px-5" value="Submit">
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

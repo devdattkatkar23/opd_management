@@ -1,0 +1,28 @@
+<div class="container">
+  <h1 class="text-center text-success m-4">Book Appointment</h1>
+
+  <div class="row border p-5 ">
+
+    <div class="col-sm-7">
+      <form class="w-100" (ngSubmit)="submitdata()">
+
+        <div class="mb-3 row">
+          <label for="complaints" class="form-label">Complaints</label>
+          <textarea class="form-control" id="complaints" name="complaints" placeholder="Enter complaints" [(ngModel)]="app.complaints">
+            </textarea>
+        </div>
+
+        <div class="mb-3 row">
+          <label for="dt" class="form-label">Appointment Date and Time</label>
+          <input type="datetime-local" class="form-control" id="dt" name="dt" placeholder="Enter data and time" [(ngModel)]="app.appdate">
+        </div>
+
+        <div class="mb-3 row">
+          <input type="submit" class="btn btn-success px-5" value="Submit">
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
